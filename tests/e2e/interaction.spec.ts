@@ -178,13 +178,14 @@ test.describe('第六輪：聯絡與精選作品', () => {
     await expect(page.locator('#contact')).not.toContainText('開 issue');
   });
 
-  test('「全部」時卡片只放精選作品：FORGE、Trim2Sort、syssec；FORGE 的線上展示連結看得到', async ({ page }) => {
+  // 第八輪（2026-11-17）：代表作改為近期主力 stock、homelab、syssec；FORGE 移到其他作品，線上展示連結仍要看得到
+  test('「全部」時卡片只放精選作品：stock、homelab、syssec；FORGE 的線上展示連結看得到', async ({ page }) => {
     await page.goto('/project?tier=0');
     const cards = page.locator('#projects > div > ul > li[data-project]');
     await expect(cards).toHaveCount(3);
     expect(await cards.evaluateAll((els) => els.map((e) => e.getAttribute('data-project')))).toEqual([
-      'fitness-challenge',
-      'trim2sort',
+      'stock-analysis-app',
+      'homelab',
       'syssec',
     ]);
     await expect(page.locator('[data-project="fitness-challenge"] a', { hasText: '線上展示' })).toBeVisible();
