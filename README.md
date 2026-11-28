@@ -97,4 +97,16 @@ CI 沒有 GPU，會被分到 tier 0（純 DOM 版），所以 Lighthouse 量的�
 
 ## 部署
 
-Vercel（`vercel.json`）。聯絡表單需要在 Vercel 的 Environment Variables 設定三個 EmailJS 值（見 `.env.example`），沒設定時不顯示表單，改顯示 Email、履歷、GitHub 與 Facebook。
+自架在家用伺服器（Cubi N9）：Caddy 提供靜態檔，經 Cloudflare Tunnel 公開為 <https://me.chlinandy.com>。2026-11-17 從 Vercel 搬回，`vercel.json` 已移除。
+
+```bash
+deploy/cubi.sh staging   # 建置 origin/main，切到 https://me.home.chlinandy.com（只在 tailnet，審稿用）
+deploy/cubi.sh prod      # 切到正式站；可加第二個參數指定 git ref
+```
+
+- 在 `node:22` 容器內 `npm ci && npm run build`，成品放 `~/sites/.releases/me/<sha>`，再原子切換 `~/sites/me/{prod,staging}`；保留 3 份。
+- Caddy 沿用原 `vercel.json` 的規則（設定在 homelab repo 的 Caddyfile `personal_page` snippet）：
+  - 沒有副檔名、也不在 `/assets`、`/fonts` 底下的路徑（`/about`、`/project`）rewrite 到 `/index.html`；
+  - `/assets`、`/fonts` 一年 `immutable`，其他 `no-cache`；
+  - `X-Content-Type-Options: nosniff`、`Referrer-Policy: strict-origin-when-cross-origin`、`X-Frame-Options: DENY`。
+- 聯絡表單：建置時沒有提供三個 EmailJS 值（見 `.env.example`），所以不顯示表單，改顯示 Email、履歷、GitHub 與 Facebook。

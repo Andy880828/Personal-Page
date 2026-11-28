@@ -85,7 +85,7 @@ export const projects: Project[] = [
       ],
     },
     status: 'active',
-    note: '原始碼未公開',
+    repo: 'https://github.com/Andy880828/scout',
   },
   {
     slug: 'homelab',

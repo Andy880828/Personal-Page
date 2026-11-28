@@ -35,7 +35,8 @@ describe('指令列', () => {
     expect(runCommand('ls skills', ctx).lines).toHaveLength(5);
     expect(runCommand('cat mining', ctx).lines[0]).toContain('資料探勘');
     expect(runCommand('cat syssec', ctx).lines.join('\n')).toContain('github.com');
-    expect(runCommand('cat scout', ctx).lines.join('\n')).toContain('未公開');
+    expect(runCommand('cat scout', ctx).lines.join('\n')).toContain('github.com/Andy880828/scout');
+    expect(runCommand('cat homelab', ctx).lines.join('\n')).toContain('未公開');
     expect(runCommand('cat nope', ctx).lines[0]).toContain('找不到');
   });
 
