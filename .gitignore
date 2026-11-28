@@ -21,3 +21,6 @@ test-results
 
 # 原始素材（模型、PDB），只在本機；減面後的成品才進 public/models/
 raw/
+
+# Cubi 部署（deploy/cubi.sh）的鎖檔
+.deploy.lock
